@@ -1,0 +1,352 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-03-13T04:14:56.551460672Z",
+  "total_tasks": 31,
+  "completed_tasks": 7,
+  "failed_tasks": 0,
+  "status": "in_progress",
+  "tasks": [
+    {
+      "id": "task_001",
+      "category": "backend",
+      "type": "api",
+      "title": "API: POST /api/auth/login",
+      "description": "Implement /api/auth/login endpoint in Go using Gin. Handles user authentication; expects {email, password} in request, verifies credentials against User model using GORM, issues JWT on success. Returns {token, user}. Secured; used by Login page. Depends on User model and JWT setup.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/api/auth/login.go"
+    },
+    {
+      "id": "task_002",
+      "category": "backend",
+      "type": "api",
+      "title": "API: POST /api/auth/signup",
+      "description": "Implement /api/auth/signup endpoint. Handles new user registration in Go using Gin. Accepts {email, password, full_name}, hashes password, creates User in DB, returns user DTO. Used by SignUp page. Depends on User model.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/api/auth/signup.go"
+    },
+    {
+      "id": "task_003",
+      "category": "backend",
+      "type": "api",
+      "title": "API: POST /api/products/seo-optimize",
+      "description": "Implement /api/products/seo-optimize endpoint. Handles AI-based SEO optimization. Expects {product_title, description}, processes with AI logic (mock initial), stores SEO result in ProductSEOJob, returns SEO analysis. Secured; used by Dashboard. Depends on User and ProductSEOJob models.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/api/products/seo-optimize.go"
+    },
+    {
+      "id": "task_004",
+      "category": "backend",
+      "type": "api",
+      "title": "API: POST /api/products/export-csv",
+      "description": "Implement /api/products/export-csv endpoint. Receives {product_id}, finds ProductSEOJob record, generates CSV (mock/init), saves to storage if needed, returns csv_url. Auth required, used by Dashboard. Depends on ProductSEOJob and User models.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/api/products/export-csv.go"
+    },
+    {
+      "id": "task_005",
+      "category": "backend",
+      "type": "api",
+      "title": "API: GET /api/users/me",
+      "description": "Implement /api/users/me endpoint. Validates JWT, fetches current authenticated user's info from the User model. Returns {id, email, subscription_status, created_at}. Used by Account \u0026 Dashboard. Depends on User model and JWT middleware.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/api/users/me.go"
+    },
+    {
+      "id": "task_006",
+      "category": "backend",
+      "type": "api",
+      "title": "API: POST /api/subscription/checkout",
+      "description": "Implement /api/subscription/checkout endpoint. Used for starting/checking out Stripe subscriptions. Accepts {plan_id, payment_method}, creates/updates Subscription, integrates with Stripe. Returns {subscription_id, status}. Requires auth. Used by Pricing and Dashboard. Depends on User and Subscription models and Stripe integration.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/api/subscription/checkout.go"
+    },
+    {
+      "id": "task_007",
+      "category": "backend",
+      "type": "api",
+      "title": "API: GET /api/admin/users",
+      "description": "Implement /api/admin/users endpoint. Lists all users for admin panel. Auth required, restricted to admin role. Returns list of users with {id, email, subscription_status}. Used by AdminDashboard. Depends on User model and admin middleware.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/api/admin/users.go"
+    },
+    {
+      "id": "task_008",
+      "category": "backend",
+      "type": "api",
+      "title": "API: GET /api/admin/analytics",
+      "description": "Implement /api/admin/analytics endpoint. Lists platform analytics for admin panel. Gathers total_users, active_subscriptions, seo_queries from User, Subscription, and ProductSEOJob. Auth required, admin only. Used by AdminDashboard.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/api/admin/analytics.go"
+    },
+    {
+      "id": "task_009",
+      "category": "backend",
+      "type": "api",
+      "title": "Model: User",
+      "description": "Implement User model in Go using GORM, mapped to users table. Fields: id (uuid), email (string, indexed), password_hash (string), full_name (string), subscription_status (string), role (string), created_at (datetime). Relationships: Subscription, ProductSEOJob.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/models/user.go"
+    },
+    {
+      "id": "task_010",
+      "category": "backend",
+      "type": "api",
+      "title": "Model: ProductSEOJob",
+      "description": "Implement ProductSEOJob model in Go using GORM, mapped to product_seo_jobs. Fields: id (uuid), user_id (uuid, index), product_title, description, seo_score (float), optimized_title, bullet_points ([]string), ai_keywords ([]string), competitor_keywords ([]string), created_at (datetime). Relationship: User.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/models/product_seo_job.go"
+    },
+    {
+      "id": "task_011",
+      "category": "backend",
+      "type": "api",
+      "title": "Model: Subscription",
+      "description": "Implement Subscription model in Go using GORM, mapped to subscriptions table. Fields: id (uuid), user_id (uuid, index), subscription_plan (string), status (string), renewal_date (datetime), created_at (datetime). Relationship: User.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/models/subscription.go"
+    },
+    {
+      "id": "task_012",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Home",
+      "description": "Implement Home page as Home.jsx. Glassmorphism landing page for value proposition, CTA, social proof. Uses: Header, Footer, Hero, Features, Benefits, PricingCallout, Testimonials. No backend API calls. Route: /.",
+      "status": "completed",
+      "dependencies": [],
+      "file_path": "/frontend/src/pages/Home.jsx",
+      "completed_at": "2026-03-13T04:16:11.309064751Z"
+    },
+    {
+      "id": "task_013",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Login",
+      "description": "Implement Login page as Login.jsx. Glassmorphism login form. Uses: Header, Footer, AuthForm (type='login'), SignUpSwitch. Calls /api/auth/login. Route: /login.",
+      "status": "completed",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "/frontend/src/pages/Login.jsx",
+      "started_at": "2026-03-13T04:15:26.639756655Z",
+      "completed_at": "2026-03-13T04:15:57.414530318Z"
+    },
+    {
+      "id": "task_014",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: SignUp",
+      "description": "Implement SignUp page as SignUp.jsx. Glassmorphism signup form. Uses: Header, Footer, AuthForm (type='signup'), LoginSwitch. Calls /api/auth/signup. Route: /signup.",
+      "status": "completed",
+      "dependencies": [
+        "task_002"
+      ],
+      "file_path": "/frontend/src/pages/SignUp.jsx",
+      "completed_at": "2026-03-13T04:15:56.943885381Z"
+    },
+    {
+      "id": "task_015",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Pricing",
+      "description": "Implement Pricing page as Pricing.jsx. Visual glass card plan table. Uses: Header, Footer, PricingTable, PlanDetails, FAQ. Calls /api/subscription/checkout. Route: /pricing.",
+      "status": "completed",
+      "dependencies": [
+        "task_006"
+      ],
+      "file_path": "/frontend/src/pages/Pricing.jsx",
+      "completed_at": "2026-03-13T04:15:45.950639881Z"
+    },
+    {
+      "id": "task_016",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Dashboard",
+      "description": "Implement Dashboard page as Dashboard.jsx. Auth-protected, main product UI. Uses: Header, Footer, SeoForm, SeoResultPanel, UserInfo. Calls /api/users/me, /api/products/seo-optimize, /api/products/export-csv, /api/subscription/checkout. Route: /dashboard.",
+      "status": "completed",
+      "dependencies": [
+        "task_005",
+        "task_003",
+        "task_004",
+        "task_006"
+      ],
+      "file_path": "/frontend/src/pages/Dashboard.jsx",
+      "completed_at": "2026-03-13T04:15:42.131841904Z"
+    },
+    {
+      "id": "task_017",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Account",
+      "description": "Implement Account page as Account.jsx. Lets user review profile, subscription, change password, logout. Uses: Header, Footer, UserProfile, SubscriptionInfo, ChangePassword. Calls /api/users/me. Route: /account.",
+      "status": "completed",
+      "dependencies": [
+        "task_005"
+      ],
+      "file_path": "/frontend/src/pages/Account.jsx",
+      "completed_at": "2026-03-13T04:16:03.869336241Z"
+    },
+    {
+      "id": "task_018",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: AdminDashboard",
+      "description": "Implement AdminDashboard page as AdminDashboard.jsx. For admins, shows user/admin analytics. Uses: Header, Footer, AdminUserTable, AdminAnalyticsPanel. Calls /api/admin/users and /api/admin/analytics. Route: /admin (protected).",
+      "status": "completed",
+      "dependencies": [
+        "task_007",
+        "task_008"
+      ],
+      "file_path": "/frontend/src/pages/AdminDashboard.jsx",
+      "completed_at": "2026-03-13T04:15:58.75638302Z"
+    },
+    {
+      "id": "task_019",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: Header",
+      "description": "Implement Header component in React. Handles logo/branding, navigation links (Home, Pricing, Dashboard, Account), auth controls (login/signup/account/logout). Uses UserProfileMenu if logged in. Glassmorphic bar. Used by all pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/Header.jsx"
+    },
+    {
+      "id": "task_020",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: Footer",
+      "description": "Implement Footer component in React. Glassmorphic footer with links to Pricing, Dashboard, Account, Login, SignUp. Used by all pages. Copyright.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/Footer.jsx"
+    },
+    {
+      "id": "task_021",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: SeoForm",
+      "description": "Implement SeoForm component. Form for product SEO input (title, description), validates and submits to backend. Used in Dashboard page. Glass card styling.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/SeoForm.jsx"
+    },
+    {
+      "id": "task_022",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: SeoResultPanel",
+      "description": "Implement SeoResultPanel component. Displays SEO results: SEOScoreBadge, optimized title, BulletPointsList, AI \u0026 competitor keyword chips, export CSV button. Used in Dashboard page. Glassmorphic style.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/SeoResultPanel.jsx"
+    },
+    {
+      "id": "task_023",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: PricingTable",
+      "description": "Implement PricingTable component. Renders all subscription plans, prices, feature lists, and subscribe CTA, linked to Stripe checkout. Used in Pricing.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/PricingTable.jsx"
+    },
+    {
+      "id": "task_024",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: UserProfileMenu",
+      "description": "Implement UserProfileMenu component. Displays logged-in user avatar/email and logout/account links within Header. Shown if user authenticated. Used in Header.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/UserProfileMenu.jsx"
+    },
+    {
+      "id": "task_025",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: SEOScoreBadge",
+      "description": "Implement SEOScoreBadge component. Visual badge for SEO score (color-coded). Used in SeoResultPanel.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/SEOScoreBadge.jsx"
+    },
+    {
+      "id": "task_026",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: BulletPointsList",
+      "description": "Implement BulletPointsList component. Renders bulleted list of optimized product bullet points. Used in SeoResultPanel.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/BulletPointsList.jsx"
+    },
+    {
+      "id": "task_027",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: KeywordChip",
+      "description": "Implement KeywordChip component. Chip UI to display individual keywords, color-tagged by type (AI/competitor). Used in SeoResultPanel.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/KeywordChip.jsx"
+    },
+    {
+      "id": "task_028",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: AdminUserTable",
+      "description": "Implement AdminUserTable component. Table of all users for admins, with email, subscription status, and filters. Used in AdminDashboard.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/AdminUserTable.jsx"
+    },
+    {
+      "id": "task_029",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: AdminAnalyticsPanel",
+      "description": "Implement AdminAnalyticsPanel component. Shows analytics stats (total users, active subs, SEO queries). Used in AdminDashboard.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/AdminAnalyticsPanel.jsx"
+    },
+    {
+      "id": "task_030",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: AuthForm",
+      "description": "Implement AuthForm component. Handles both login and signup forms (prop driven), error handling, calls relevant API. Used by Login and SignUp pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/AuthForm.jsx"
+    },
+    {
+      "id": "task_031",
+      "category": "frontend",
+      "type": "entry",
+      "title": "App.jsx (Main App Entry Point \u0026 Router)",
+      "description": "Entry point for the React frontend. Must import and connect all page views: Home, Login, SignUp, Pricing, Dashboard, Account, AdminDashboard. Set up React Router with routes: '/', '/login', '/signup', '/pricing', '/dashboard', '/account', '/admin'. Integrates authentication context (JWT), handles protected routes for Dashboard, Account, and AdminDashboard. ALL backend APIs to be consumed by respective pages: /api/auth/login, /api/auth/signup, /api/products/seo-optimize, /api/products/export-csv, /api/users/me, /api/subscription/checkout, /api/admin/users, /api/admin/analytics. Database models referenced: User, ProductSEOJob, Subscription. Applies glassmorphism theme and tailwind setup via root. All pages included as routes. Entry point for navigation and all context providers.",
+      "status": "pending",
+      "dependencies": [
+        "task_012",
+        "task_013",
+        "task_014",
+        "task_015",
+        "task_016",
+        "task_017",
+        "task_018"
+      ],
+      "file_path": "/frontend/src/App.jsx"
+    }
+  ]
+}

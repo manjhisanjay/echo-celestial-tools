@@ -1,0 +1,651 @@
+{
+  "project_metadata": {
+    "project_name": "ai-seo-world",
+    "project_category": "saas",
+    "description": "A modern SaaS for e-commerce entrepreneurs to generate high-converting, SEO-optimized product listings powered by AI. Deliver actionable keyword suggestions, competitor insights, and exportable content for Amazon, Shopify, and other e-commerce platforms. Includes modern business-facing UI and subscription management.",
+    "core_purpose": "Enable Amazon and Shopify sellers to maximize product search visibility through automated AI-powered SEO optimization.",
+    "target_audience": "sellers",
+    "key_features": [
+      "AI keyword research and suggestions",
+      "SEO optimization scoring for product listings",
+      "Optimized title and bullet point generation",
+      "Competitor keyword analysis",
+      "CSV export of all data and suggestions",
+      "Subscription-based access with Stripe integration",
+      "Modern glassmorphism SaaS design",
+      "Admin dashboard for metrics and user management"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Landing page to explain product value, main CTA to sign up, social proof and feature overview.",
+        "sections": [
+          "Hero",
+          "Features",
+          "Benefits",
+          "PricingCallout",
+          "Testimonials"
+        ],
+        "content_notes": "The Home page should feature a modern SaaS hero with brand name, tagline, brief feature overview (with icons), a big CTA to sign up, and sample output screenshot mockup. Secondary section can cover how the tool benefits Amazon/Shopify sellers, a pricing callout, and customer testimonials using cards. Footer and Header appear on this page. The style must use Glassmorphism: glassy cards with backdrop blur, prominent CTAs, and crisp iconography. Generous spacing and slide-fade-in text (Framer Motion) are required.",
+        "data_needs": [],
+        "is_protected": false
+      },
+      {
+        "page_name": "Login",
+        "route": "/login",
+        "show_in_nav": true,
+        "nav_order": 2,
+        "purpose": "Authenticate returning users to access dashboard and features.",
+        "sections": [
+          "LoginForm",
+          "SignUpSwitch"
+        ],
+        "content_notes": "Login page displays login form using AuthForm (type='login'), welcoming heading, and option to switch to Sign Up. Full glassmorphism styling: glass card form center, animated transitions, error display. Header and Footer included.",
+        "data_needs": [
+          "/api/auth/login"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "SignUp",
+        "route": "/signup",
+        "show_in_nav": true,
+        "nav_order": 3,
+        "purpose": "Enable new users to register a secure account.",
+        "sections": [
+          "SignUpForm",
+          "LoginSwitch"
+        ],
+        "content_notes": "Sign Up page displays registration form via AuthForm (type='signup'), subtle trust badges (e.g. Stripe logo for secure payments), switch-to-login link, and success/error handling. Glassmorphism card in center, animated text. Header and Footer included.",
+        "data_needs": [
+          "/api/auth/signup"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "Pricing",
+        "route": "/pricing",
+        "show_in_nav": true,
+        "nav_order": 4,
+        "purpose": "Present subscription options and value, convert new users.",
+        "sections": [
+          "PricingTable",
+          "PlanDetails",
+          "FAQ"
+        ],
+        "content_notes": "Pricing page shows a PricingTable component with $29/month plan plus any future packages, major features per plan, and prominent 'Start Free Trial' or 'Subscribe' CTA. Stripe trust badge. Includes comparison or FAQ accordion section. Styled with glassmorphism cards. Header and Footer included.",
+        "data_needs": [
+          "/api/subscription/checkout"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "Dashboard",
+        "route": "/dashboard",
+        "show_in_nav": true,
+        "nav_order": 0,
+        "purpose": "Empower users to optimize Amazon/Shopify product listings with AI-powered SEO features.",
+        "sections": [
+          "SeoForm",
+          "SeoResultPanel",
+          "UserInfo"
+        ],
+        "content_notes": "User dashboard is accessible only after authentication. Page displays SeoForm at top (input product title/description), below which appears SeoResultPanel after successful submission. SeoResultPanel shows current SEO score (SEOScoreBadge), optimized title, bullet points (BulletPointsList), AI and competitor keyword chips (KeywordChip), and export CSV button. Account and plan status are also shown. All results use mock data initially, switch to backend API later. Header, Footer included.",
+        "data_needs": [
+          "/api/users/me",
+          "/api/products/seo-optimize",
+          "/api/products/export-csv"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "Account",
+        "route": "/account",
+        "show_in_nav": true,
+        "nav_order": 0,
+        "purpose": "Allow users to view and manage account/profile details.",
+        "sections": [
+          "UserProfile",
+          "SubscriptionInfo",
+          "ChangePassword"
+        ],
+        "content_notes": "Account page shows user profile (email, plan, subscription details via /api/users/me), change password option, and logout. Buttons for 'Manage Subscription' (integration with Stripe). Minimal form, glassmorphic card layout. Header, Footer included.",
+        "data_needs": [
+          "/api/users/me"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "AdminDashboard",
+        "route": "/admin",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Enable administrators to monitor platform users, subscriptions, and analytics.",
+        "sections": [
+          "AdminUserTable",
+          "AdminAnalyticsPanel"
+        ],
+        "content_notes": "AdminDashboard is protected and accessible only to users with role:admin. Layout includes AdminUserTable (lists users, role, status, filter/search), and AdminAnalyticsPanel (key stats: total users, active subs, SEO jobs). Minimal glassmorphism admin theme. Header and Footer included.",
+        "data_needs": [
+          "/api/admin/users",
+          "/api/admin/analytics"
+        ],
+        "is_protected": true
+      }
+    ],
+    "navigation": {
+      "type": "main",
+      "position": "top",
+      "style": "sticky, glassy navbar with subtle shadow",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Home",
+          "route": "/"
+        },
+        {
+          "label": "Pricing",
+          "route": "/pricing"
+        },
+        {
+          "label": "Dashboard",
+          "route": "/dashboard"
+        },
+        {
+          "label": "Account",
+          "route": "/account"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "GLASSMORPHISM",
+      "color_scheme": "Deep Space (background), Indigo glow (accents), whites for glass panels, as per LINEAR_MODERN/GLASSMORPHISM",
+      "primary_color": "#050506",
+      "secondary_color": "#FFFFFF",
+      "accent_color": "#5E6AD2",
+      "font_family": "Inter, sans-serif",
+      "font_type": "Sans-serif (modern business)",
+      "border_radius": "rounded-2xl",
+      "shadow_style": "Soft, layered glassmorphism shadows",
+      "animation_style": "Smooth, glass-like fade slides, consistent with SaaS and Framer Motion rules",
+      "interaction_style": "Scale and glow on hover, smooth scroll, premium micro-interactions"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "layout",
+        "used_on": [
+          "Home",
+          "Login",
+          "SignUp",
+          "Pricing",
+          "Dashboard",
+          "Account",
+          "AdminDashboard"
+        ],
+        "purpose": "Main navigation bar with logo as styled project name, nav links, and user auth controls (login/signup/account/logout). Handles navigation routing.",
+        "props": [
+          "currentUser",
+          "onLogout"
+        ]
+      },
+      {
+        "component_name": "Footer",
+        "type": "layout",
+        "used_on": [
+          "Home",
+          "Login",
+          "SignUp",
+          "Pricing",
+          "Dashboard",
+          "Account",
+          "AdminDashboard"
+        ],
+        "purpose": "Footer with links, project copyright, and (optional) social media.",
+        "props": []
+      },
+      {
+        "component_name": "SeoForm",
+        "type": "form",
+        "used_on": [
+          "Dashboard"
+        ],
+        "purpose": "Form allowing users to input product title and description for SEO analysis. Handles validation and submission to backend.",
+        "props": [
+          "onSubmit",
+          "loading"
+        ]
+      },
+      {
+        "component_name": "SeoResultPanel",
+        "type": "display",
+        "used_on": [
+          "Dashboard"
+        ],
+        "purpose": "Displays the SEO analysis results, including AI keywords, competitor keywords, SEO score, optimized title, and bullet points. Export to CSV button triggers download.",
+        "props": [
+          "seoScore",
+          "optimizedTitle",
+          "bulletPoints",
+          "aiKeywords",
+          "competitorKeywords",
+          "onExportCSV"
+        ]
+      },
+      {
+        "component_name": "PricingTable",
+        "type": "display",
+        "used_on": [
+          "Pricing"
+        ],
+        "purpose": "Shows subscription plan(s) with features, price, and call to action (subscribe button). Integrates with checkout API.",
+        "props": []
+      },
+      {
+        "component_name": "UserProfileMenu",
+        "type": "auth",
+        "used_on": [
+          "Header"
+        ],
+        "purpose": "Displays user avatar, email, and logout/account links in the Header when logged in.",
+        "props": [
+          "user",
+          "onLogout"
+        ]
+      },
+      {
+        "component_name": "SEOScoreBadge",
+        "type": "display",
+        "used_on": [
+          "SeoResultPanel"
+        ],
+        "purpose": "Stylized badge visualizing SEO score value (color-coded).",
+        "props": [
+          "seoScore"
+        ]
+      },
+      {
+        "component_name": "BulletPointsList",
+        "type": "display",
+        "used_on": [
+          "SeoResultPanel"
+        ],
+        "purpose": "Renders a bulleted list of AI-generated product bullets, styled appropriately.",
+        "props": [
+          "bulletPoints"
+        ]
+      },
+      {
+        "component_name": "KeywordChip",
+        "type": "display",
+        "used_on": [
+          "SeoResultPanel"
+        ],
+        "purpose": "Chip component to display a keyword, colored/tagged by type (AI, competitor, etc).",
+        "props": [
+          "keyword",
+          "type"
+        ]
+      },
+      {
+        "component_name": "AdminUserTable",
+        "type": "admin",
+        "used_on": [
+          "AdminDashboard"
+        ],
+        "purpose": "Admin-only data table displaying list of all users, email, status, subscription.",
+        "props": [
+          "users"
+        ]
+      },
+      {
+        "component_name": "AdminAnalyticsPanel",
+        "type": "admin",
+        "used_on": [
+          "AdminDashboard"
+        ],
+        "purpose": "Panel showing total users, active subscriptions, and SEO query count for admin analytics overview.",
+        "props": [
+          "analytics"
+        ]
+      },
+      {
+        "component_name": "AuthForm",
+        "type": "form",
+        "used_on": [
+          "Login",
+          "SignUp"
+        ],
+        "purpose": "Form for Login or Sign Up based on 'type' prop, with error display and submit logic.",
+        "props": [
+          "type",
+          "onSubmit",
+          "error"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1280px",
+      "spacing": "10vh 5vw",
+      "footer_links": [
+        {
+          "label": "Pricing",
+          "route": "/pricing"
+        },
+        {
+          "label": "Dashboard",
+          "route": "/dashboard"
+        },
+        {
+          "label": "Account",
+          "route": "/account"
+        },
+        {
+          "label": "Login",
+          "route": "/login"
+        },
+        {
+          "label": "Sign Up",
+          "route": "/signup"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/auth/login",
+        "method": "POST",
+        "purpose": "Authenticate user, issue JWT",
+        "request_body": "{\"email\": \"string\", \"password\": \"string\"}",
+        "response": "{\"token\": \"string\", \"user\": {\"id\": \"string\", \"email\": \"string\"}}",
+        "auth": true,
+        "used_by": [
+          "Login"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/signup",
+        "method": "POST",
+        "purpose": "Register a new user",
+        "request_body": "{\"email\": \"string\", \"password\": \"string\", \"full_name\": \"string\"}",
+        "response": "{\"id\": \"string\", \"email\": \"string\", \"full_name\": \"string\"}",
+        "auth": false,
+        "used_by": [
+          "SignUp"
+        ]
+      },
+      {
+        "endpoint": "/api/products/seo-optimize",
+        "method": "POST",
+        "purpose": "Analyze and optimize product text using AI, return keywords and suggestions",
+        "request_body": "{\"product_title\": \"string\", \"description\": \"string\"}",
+        "response": "{\"seo_score\": \"number\", \"optimized_title\": \"string\", \"bullet_points\": [\"string\"], \"ai_keywords\": [\"string\"], \"competitor_keywords\": [\"string\"]}",
+        "auth": true,
+        "used_by": [
+          "Dashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/products/export-csv",
+        "method": "POST",
+        "purpose": "Export SEO analysis \u0026 suggestions as CSV",
+        "request_body": "{\"product_id\": \"string\"}",
+        "response": "{\"csv_url\": \"string\"}",
+        "auth": true,
+        "used_by": [
+          "Dashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/users/me",
+        "method": "GET",
+        "purpose": "Get current user profile",
+        "request_body": "",
+        "response": "{\"id\": \"string\", \"email\": \"string\", \"subscription_status\": \"string\", \"created_at\": \"string\"}",
+        "auth": true,
+        "used_by": [
+          "Dashboard",
+          "Account"
+        ]
+      },
+      {
+        "endpoint": "/api/subscription/checkout",
+        "method": "POST",
+        "purpose": "Subscribe user to $29/month plan",
+        "request_body": "{\"plan_id\": \"string\", \"payment_method\": \"string\"}",
+        "response": "{\"subscription_id\": \"string\", \"status\": \"string\"}",
+        "auth": true,
+        "used_by": [
+          "Pricing",
+          "Dashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/admin/users",
+        "method": "GET",
+        "purpose": "List all users (admin only)",
+        "request_body": "",
+        "response": "[{\"id\": \"string\", \"email\": \"string\", \"subscription_status\": \"string\"}]",
+        "auth": true,
+        "used_by": [
+          "AdminDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/admin/analytics",
+        "method": "GET",
+        "purpose": "Basic platform analytics for admin",
+        "request_body": "",
+        "response": "{\"total_users\": \"number\", \"active_subscriptions\": \"number\", \"seo_queries\": \"number\"}",
+        "auth": true,
+        "used_by": [
+          "AdminDashboard"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "User",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "password_hash",
+              "type": "string"
+            },
+            {
+              "name": "full_name",
+              "type": "string"
+            },
+            {
+              "name": "subscription_status",
+              "type": "string"
+            },
+            {
+              "name": "role",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "datetime"
+            }
+          ],
+          "relationships": [
+            "Subscription",
+            "ProductSEOJob"
+          ],
+          "indexes": [
+            "email",
+            "role"
+          ]
+        },
+        {
+          "model_name": "ProductSEOJob",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid"
+            },
+            {
+              "name": "user_id",
+              "type": "uuid"
+            },
+            {
+              "name": "product_title",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "seo_score",
+              "type": "float"
+            },
+            {
+              "name": "optimized_title",
+              "type": "string"
+            },
+            {
+              "name": "bullet_points",
+              "type": "[]string"
+            },
+            {
+              "name": "ai_keywords",
+              "type": "[]string"
+            },
+            {
+              "name": "competitor_keywords",
+              "type": "[]string"
+            },
+            {
+              "name": "created_at",
+              "type": "datetime"
+            }
+          ],
+          "relationships": [
+            "User"
+          ],
+          "indexes": [
+            "user_id"
+          ]
+        },
+        {
+          "model_name": "Subscription",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid"
+            },
+            {
+              "name": "user_id",
+              "type": "uuid"
+            },
+            {
+              "name": "subscription_plan",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "renewal_date",
+              "type": "datetime"
+            },
+            {
+              "name": "created_at",
+              "type": "datetime"
+            }
+          ],
+          "relationships": [
+            "User"
+          ],
+          "indexes": [
+            "user_id"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "jwt",
+      "providers": [
+        "local",
+        "jwt"
+      ],
+      "protected_apis": null
+    },
+    "external_apis": [
+      {
+        "name": "Stripe",
+        "purpose": "Subscription payments and billing",
+        "required": true
+      }
+    ],
+    "file_storage": {
+      "required": false,
+      "types": [
+        ".csv"
+      ],
+      "max_size": "10MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "React Router DOM",
+      "styling": "Tailwind CSS v4 (Glassmorphism + custom class utils)",
+      "state_management": "React hooks/context (local); JWT auth-based route protection",
+      "animation": "Framer Motion for entrance, scroll, and micro-interactions (slide-up-fade, glassy motion)",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "react-router-dom@^7.0.0",
+        "@tailwindcss/postcss@^4.0.0",
+        "tailwindcss@^4.0.0",
+        "@tailwindcss/vite",
+        "autoprefixer@^10.4.21",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge",
+        "@faker-js/faker",
+        "vite@^6.1.0",
+        "postcss@^8.5.1"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "JWT",
+      "dependencies": [
+        "github.com/gin-gonic/gin",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres",
+        "github.com/dgrijalva/jwt-go",
+        "github.com/stripe/stripe-go"
+      ]
+    }
+  }
+}
